@@ -4,23 +4,7 @@
 
 ## 🎯 Objetivo
 
-Entender como dados textuais são transformados em estruturas numéricas que podem ser utilizadas por algoritmos de Machine Learning, incluindo técnicas de preparação de dados, extração de características e métodos probabilísticos aplicados ao PLN.
-
----
-
-## 📚 Conceitos-chave
-
-* Extração de características (features)
-* Representação de texto
-* Vetorização
-* Bag of Words
-* TF-IDF
-* Word Embeddings
-* Métodos probabilísticos
-* Preparação de dados
-* Normalização
-* Tokenização
-* Frequência de termos
+Compreender como textos são transformados em representações numéricas que podem ser utilizadas por algoritmos computacionais.
 
 ---
 
@@ -28,106 +12,101 @@ Entender como dados textuais são transformados em estruturas numéricas que pod
 
 Computadores não entendem texto diretamente — eles trabalham com números.
 
-Portanto, uma das etapas mais importantes do PLN é:
+Por isso, é necessário transformar:
 
-```text
-Texto → Representação Numérica (Features)
-```
+    Texto → Vetores Numéricos (Features)
 
 ---
 
-## 🔍 Extração de Características (Features)
+## 🔍 O que são Features?
 
-Features são atributos extraídos dos dados que representam informações relevantes.
+Features são características extraídas do texto que representam informações relevantes.
 
 Exemplo:
 
-Texto:
-
-```text
-"Eu gosto de estudar IA"
-```
+    "Eu gosto de estudar IA"
 
 Possíveis features:
 
-* Frequência de palavras
-* Presença de termos específicos
-* Tamanho da frase
-* Polaridade (sentimento)
+- Frequência de palavras
+- Presença de termos
+- N-grams
+- Representações semânticas
 
 ---
 
 ## 📊 Tipos de Features
 
-* Frequência de termos
-* Frequência relativa
-* Presença/ausência (binário)
-* N-grams (sequências de palavras)
-* Embeddings
+- Frequência (quantas vezes aparece)
+- Binário (aparece ou não)
+- N-grams (sequência de palavras)
+- Embeddings (representação semântica)
 
 ---
 
-## 🔧 Exemplo: extração simples
+## 🔧 Exemplo: extração simples de features
 
-```python id="f1"
-texto = "eu gosto de machine learning"
+    texto = "eu gosto de machine learning"
 
-palavras = texto.split()
-features = {}
+    palavras = texto.split()
+    features = {}
 
-for palavra in palavras:
-    features[palavra] = palavras.count(palavra)
+    for palavra in palavras:
+        features[palavra] = palavras.count(palavra)
 
-print(features)
-```
+    print(features)
 
----
+### ✅ Output esperado
 
-## 🧾 Representação de Texto
-
-Transformar texto em números é chamado de **vetorização**.
-
-Principais técnicas:
-
-* Bag of Words
-* TF-IDF
-* Word Embeddings
+    {'eu': 1, 'gosto': 1, 'de': 1, 'machine': 1, 'learning': 1}
 
 ---
 
 ## 📦 Bag of Words (BoW)
 
-Representa o texto pela contagem de palavras.
+Representa o texto pela contagem de palavras, ignorando ordem e contexto.
 
-```python id="f2"
-from sklearn.feature_extraction.text import CountVectorizer
+    from sklearn.feature_extraction.text import CountVectorizer
 
-corpus = [
-    "eu gosto de PLN",
-    "PLN é muito interessante"
-]
+    corpus = [
+        "eu gosto de pln",
+        "pln é muito interessante"
+    ]
 
-vectorizer = CountVectorizer()
-X = vectorizer.fit_transform(corpus)
+    vectorizer = CountVectorizer()
+    X = vectorizer.fit_transform(corpus)
 
-print(vectorizer.get_feature_names_out())
-print(X.toarray())
-```
+    print(vectorizer.get_feature_names_out())
+    print(X.toarray())
+
+### ✅ Output esperado
+
+    ['de' 'eu' 'gosto' 'interessante' 'muito' 'pln']
+    [[1 1 1 0 0 1]
+     [0 0 0 1 1 1]]
 
 ---
 
-## 📈 TF-IDF (Term Frequency - Inverse Document Frequency)
+## 📈 TF-IDF
 
-Dá mais peso para palavras importantes.
+Ajusta a importância das palavras com base na frequência nos documentos.
 
-```python id="f3"
-from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.feature_extraction.text import TfidfVectorizer
 
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(corpus)
+    corpus = [
+        "eu gosto de pln",
+        "pln é muito interessante"
+    ]
 
-print(X.toarray())
-```
+    vectorizer = TfidfVectorizer()
+    X = vectorizer.fit_transform(corpus)
+
+    print(X.toarray())
+
+### ✅ Output esperado (valores aproximados)
+
+    [[0.57 0.57 0.57 0.   0.   0.38]
+     [0.   0.   0.   0.57 0.57 0.38]]
 
 ---
 
@@ -137,194 +116,99 @@ Capturam sequências de palavras.
 
 Exemplo:
 
-* "machine learning"
-* "deep learning"
+- unigram: "machine"
+- bigram: "machine learning"
 
-```python id="f4"
-vectorizer = CountVectorizer(ngram_range=(1,2))
-X = vectorizer.fit_transform(corpus)
+    from sklearn.feature_extraction.text import CountVectorizer
 
-print(vectorizer.get_feature_names_out())
-```
+    corpus = ["machine learning é poderoso"]
+
+    vectorizer = CountVectorizer(ngram_range=(1,2))
+    X = vectorizer.fit_transform(corpus)
+
+    print(vectorizer.get_feature_names_out())
+
+### ✅ Output esperado
+
+    ['learning' 'machine' 'machine learning' 'é' 'é poderoso']
 
 ---
 
 ## 🧠 Word Embeddings
 
-Representam palavras como vetores densos.
-
-Exemplos:
-
-* Word2Vec
-* GloVe
-* BERT
-
-```python id="f5"
-from gensim.models import Word2Vec
-
-sentences = [["eu", "gosto", "de", "pln"]]
-
-model = Word2Vec(sentences, vector_size=50, min_count=1)
-
-print(model.wv["pln"])
-```
+Representam palavras como vetores densos que capturam significado.
 
 ---
 
-## ⚙️ Preparação de Dados
+### 🔹 Word2Vec
 
-Antes da modelagem, é necessário preparar os dados.
+    from gensim.models import Word2Vec
 
-Etapas:
+    sentences = [["eu", "gosto", "de", "pln"]]
 
-1. Limpeza
-2. Tokenização
-3. Remoção de stopwords
-4. Normalização
-5. Vetorização
+    model = Word2Vec(sentences, vector_size=10, min_count=1)
 
----
+    print(model.wv["pln"])
 
-## 🔧 Exemplo completo de preparação
+### ✅ Output esperado (exemplo)
 
-```python id="f6"
-import re
-from nltk.tokenize import word_tokenize
+    [ 0.012  -0.034  0.056  ... ]
 
-texto = "PLN é incrível!!! 2024"
-
-texto = texto.lower()
-texto = re.sub(r'[^a-zA-Z\s]', '', texto)
-
-tokens = word_tokenize(texto)
-
-print(tokens)
-```
+👉 Vetor numérico que representa a palavra
 
 ---
 
-## 📊 Métodos Probabilísticos
+### 🔹 BERT (introdução)
 
-Baseados em probabilidade para modelar linguagem.
+BERT considera o **contexto da palavra na frase**.
 
-Exemplo clássico:
+Exemplo:
 
-* Naive Bayes
+    "banco" em frases diferentes terá vetores diferentes
 
----
-
-## 🧪 Probabilidade em NLP
-
-Probabilidade de uma palavra aparecer:
-
-```text
-P(palavra | contexto)
-```
+👉 Diferente do Word2Vec, que gera um vetor fixo por palavra
 
 ---
 
-## 🔧 Exemplo: Naive Bayes
-
-```python id="f7"
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.feature_extraction.text import CountVectorizer
-
-textos = ["eu amo isso", "eu odeio isso"]
-labels = [1, 0]
-
-vectorizer = CountVectorizer()
-X = vectorizer.fit_transform(textos)
-
-modelo = MultinomialNB()
-modelo.fit(X, labels)
-
-print(modelo.predict(X))
-```
+## 🧠 Conceitos Importantes
 
 ---
 
-## 🔗 Pipeline completo
+### ⚠️ Sparsity (esparsidade)
 
-```text
-Texto → Limpeza → Tokens → Features → Modelo
-```
+- Matrizes com muitos zeros
+- Muito comum em BoW e TF-IDF
 
----
+Exemplo:
 
-## 🧠 Comparação das técnicas
-
-| Técnica    | Tipo        | Vantagem            | Desvantagem    |
-| ---------- | ----------- | ------------------- | -------------- |
-| BoW        | Simples     | Fácil implementação | Perde contexto |
-| TF-IDF     | Estatístico | Melhor relevância   | Ainda simples  |
-| Embeddings | Semântico   | Captura significado | Mais complexo  |
+    [0, 0, 1, 0, 0, 0, 1]
 
 ---
 
-## 🔧 Ferramentas relacionadas
+### ⚠️ Alta dimensionalidade
 
-* NLTK
-* spaCy
-* Scikit-learn
-* Gensim
-* HuggingFace
+- Muitas palavras → muitas colunas
+- Pode dificultar aprendizado
 
 ---
 
-## 🧪 Exemplo prático completo
+### ⚠️ Perda de contexto
 
-### Problema:
+- BoW ignora ordem das palavras
 
-Classificar textos
+Exemplo:
 
-```python id="f8"
-from sklearn.model_selection import train_test_split
+    "cachorro morde homem"
+    "homem morde cachorro"
 
-textos = ["eu amo IA", "eu odeio bugs"]
-labels = [1, 0]
-
-vectorizer = CountVectorizer()
-X = vectorizer.fit_transform(textos)
-
-X_train, X_test, y_train, y_test = train_test_split(X, labels)
-
-modelo = MultinomialNB()
-modelo.fit(X_train, y_train)
-
-print(modelo.score(X_test, y_test))
-```
+👉 Mesmo vetor em BoW → significados diferentes
 
 ---
 
-## 📈 Métricas
+## 📌 Comparação das técnicas
 
-* Acurácia
-* Precisão
-* Recall
-* F1-score
-
----
-
-## 📌 Resumo
-
-* Texto precisa virar número
-* Features representam informação
-* Preparação de dados é essencial
-* Métodos probabilísticos ajudam na previsão
-
----
-
-## 🚀 Próximos passos
-
-* Estudar embeddings avançados
-* Trabalhar com datasets reais
-* Usar modelos pré-treinados (BERT)
-
----
-
-## 📎 Observações
-
-* Dados ruins = modelo ruim
-* Features bem feitas = melhor desempenho
-
----
+| Técnica    | Tipo        | Vantagem            | Desvantagem          |
+|------------|------------|---------------------|----------------------|
+| BoW        | Simples     | Fácil implementação | Perde contexto       |
+| TF-IDF     | Estatístico | Melhor relevância   | Ainda ignora contexto|
+| Embeddings | Semântico   | Captura significado | Mais complexo        |

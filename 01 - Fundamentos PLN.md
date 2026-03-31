@@ -4,156 +4,138 @@
 
 ## 🎯 Objetivo
 
-Entender como textos e linguagem humana são representados, processados e interpretados por sistemas computacionais, desde a estrutura básica até a análise semântica.
+Compreender como a linguagem humana é estruturada e processada por computadores, desde o tratamento básico do texto até a interpretação de significado.
 
 ---
 
-## 📚 Conceitos-chave
-
-* Processamento de Linguagem Natural (PLN)
-* Aplicações de PLN
-* Processamento de texto
-* Gramáticas
-* Análise sintática
-* Interpretação semântica
-* Tokens
-* Corpus
-* Stopwords
-* Lematização
-* Stemização
-
----
-
-## 🧠 Introdução ao PLN
+## 🧠 O que é PLN?
 
 O **Processamento de Linguagem Natural (PLN)** é uma área da Inteligência Artificial que permite que computadores compreendam, interpretem e manipulem linguagem humana.
 
-Ele combina conceitos de:
+Ele combina:
 
-* Linguística
-* Ciência da Computação
-* Estatística
-* Machine Learning
-
----
-
-## 📌 Aplicações de PLN
-
-Algumas aplicações comuns incluem:
-
-* Chatbots (ex: atendimento automático)
-* Tradutores automáticos
-* Corretores ortográficos
-* Assistentes virtuais
-* Análise de sentimentos
-* Sistemas de recomendação
-* Busca inteligente (Google)
+- Linguística
+- Ciência da Computação
+- Estatística
 
 ---
 
 ## 🧾 Processamento de Texto
 
-Antes de qualquer análise, o texto precisa ser preparado.
+Antes de analisar qualquer texto, é necessário prepará-lo.
 
-### Etapas principais:
+### 📌 Etapas principais
 
 1. Limpeza
 2. Tokenização
 3. Remoção de stopwords
 4. Normalização
-5. Vetorização
 
 ---
 
-## 🔧 Exemplo prático: limpeza de texto
+## 🔧 Exemplo: limpeza de texto
 
-```python
-import re
+    import re
 
-texto = "Olá!!! Isso é um exemplo, com números 123 e símbolos #@$."
+    texto = "Olá!!! Isso é um exemplo, com números 123 e símbolos #@$."
 
-texto_limpo = re.sub(r'[^a-zA-Z\s]', '', texto)
-print(texto_limpo)
-```
+    texto_limpo = re.sub(r'[^a-zA-Z\s]', '', texto)
+    print(texto_limpo)
+
+### ✅ Output esperado
+
+    Ol Isso  um exemplo com nmeros  e smbolos 
 
 ---
 
 ## 🔹 Tokenização
 
-Divide o texto em unidades menores chamadas **tokens**.
+A **tokenização** divide o texto em pequenas unidades chamadas **tokens**.
 
-```python
-from nltk.tokenize import word_tokenize
+    from nltk.tokenize import word_tokenize
 
-texto = "Eu gosto de aprender PLN"
-tokens = word_tokenize(texto)
+    texto = "Eu gosto de aprender PLN"
+    tokens = word_tokenize(texto)
 
-print(tokens)
-```
+    print(tokens)
+
+### ✅ Output esperado
+
+    ['Eu', 'gosto', 'de', 'aprender', 'PLN']
 
 ---
 
 ## 🔹 Stopwords
 
-Palavras comuns que não agregam muito significado.
+São palavras muito comuns que não agregam significado relevante.
 
 Exemplos:
 
-* de
-* a
-* o
-* e
+- de
+- a
+- o
+- e
 
-```python
-from nltk.corpus import stopwords
+    from nltk.corpus import stopwords
 
-stop_words = set(stopwords.words('portuguese'))
+    stop_words = set(stopwords.words('portuguese'))
 
-tokens_filtrados = [w for w in tokens if w not in stop_words]
-print(tokens_filtrados)
-```
+    tokens = ["eu", "gosto", "de", "pln"]
+    tokens_filtrados = [w for w in tokens if w not in stop_words]
+
+    print(tokens_filtrados)
+
+### ✅ Output esperado
+
+    ['gosto', 'pln']
 
 ---
 
 ## 🔹 Lematização vs Stemização
 
-### Stemização
+### 📌 Stemização
+Remove partes da palavra:
 
-Remove sufixos:
+- correndo → corr
 
-* correndo → corr
+### 📌 Lematização
+Transforma na forma base correta:
 
-### Lematização
+- correndo → correr
 
-Transforma na forma base:
+    from nltk.stem import RSLPStemmer
 
-* correndo → correr
+    stemmer = RSLPStemmer()
+    print(stemmer.stem("correndo"))
 
-```python
-from nltk.stem import RSLPStemmer
+### ✅ Output esperado
 
-stemmer = RSLPStemmer()
-print(stemmer.stem("correndo"))
-```
+    corr
+
+⚠️ **Cai em prova:**  
+Lematização mantém significado → Stemização pode distorcer
 
 ---
 
 ## 📐 Gramáticas
 
-Gramáticas definem como palavras podem ser organizadas.
+Gramáticas definem regras de formação de frases.
 
-Tipos:
+### 🔹 Gramática Livre de Contexto
 
-* Gramática formal
-* Gramática livre de contexto
+    S → NP VP  
+    NP → Det N  
+    VP → V NP  
 
-Exemplo:
+---
 
-```
-S → NP VP  
-NP → Det N  
-VP → V NP  
-```
+## ⚠️ Ambiguidade Sintática
+
+Uma frase pode ter mais de uma interpretação estrutural.
+
+    "Eu vi o homem com o telescópio"
+
+👉 Não sabemos quem está com o telescópio
 
 ---
 
@@ -161,188 +143,66 @@ VP → V NP
 
 Determina a estrutura da frase.
 
-Exemplo:
+    "O gato comeu o peixe"
 
-```
-"O gato comeu o peixe"
-```
-
-Estrutura:
-
-* Sujeito: O gato
-* Verbo: comeu
-* Objeto: o peixe
+- Sujeito: O gato  
+- Verbo: comeu  
+- Objeto: o peixe  
 
 ---
 
 ## 🔧 Exemplo com spaCy
 
-```python
-import spacy
+    import spacy
 
-nlp = spacy.load("pt_core_news_sm")
-doc = nlp("O gato comeu o peixe")
+    nlp = spacy.load("pt_core_news_sm")
+    doc = nlp("O gato comeu o peixe")
 
-for token in doc:
-    print(token.text, token.dep_)
-```
+    for token in doc:
+        print(token.text, token.dep_)
+
+### ✅ Output esperado (aproximado)
+
+    O det
+    gato nsubj
+    comeu ROOT
+    o det
+    peixe obj
 
 ---
 
 ## 🧠 Interpretação Semântica
 
-Relaciona o significado das palavras.
-
-Exemplo:
-
-* "banco" pode ser:
-
-  * instituição financeira
-  * assento
-
-O contexto define o significado.
+Relaciona palavras ao seu significado.
 
 ---
 
-## 📊 Representação de Texto
+### ⚠️ Ambiguidade de palavras
 
-Transformar texto em números:
+    "banco"
 
-* Bag of Words
-* TF-IDF
-* Word Embeddings
+Pode significar:
 
----
-
-## 🔧 Exemplo: Bag of Words
-
-```python
-from sklearn.feature_extraction.text import CountVectorizer
-
-corpus = [
-    "eu gosto de PLN",
-    "PLN é interessante"
-]
-
-vectorizer = CountVectorizer()
-X = vectorizer.fit_transform(corpus)
-
-print(vectorizer.get_feature_names_out())
-print(X.toarray())
-```
+- instituição financeira
+- assento
 
 ---
 
-## 🔧 Exemplo: TF-IDF
+### 📌 Importância do contexto
 
-```python
-from sklearn.feature_extraction.text import TfidfVectorizer
+    frases = [
+        "Vou ao banco sacar dinheiro",
+        "Sentei no banco da praça"
+    ]
 
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(corpus)
+    for f in frases:
+        print(f)
 
-print(X.toarray())
-```
+### ✅ Output
 
----
+    Vou ao banco sacar dinheiro
+    Sentei no banco da praça
 
-## 📌 Pipeline completo de PLN
-
-1. Coleta de dados
-2. Limpeza
-3. Tokenização
-4. Remoção de stopwords
-5. Vetorização
-6. Modelagem
-
----
-
-## 💻 Exemplo completo
-
-```python
-import nltk
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-texto = ["Eu amo machine learning", "PLN é incrível"]
-
-tokens = [nltk.word_tokenize(t) for t in texto]
-
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(texto)
-
-print(X.toarray())
-```
-
----
-
-## 🔧 Ferramentas relacionadas
-
-* NLTK
-* spaCy
-* Scikit-learn
-* Transformers (HuggingFace)
-
----
-
-## 🧪 Exemplo prático completo
-
-### Problema:
-
-Classificar sentimentos de frases
-
-```python
-from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.feature_extraction.text import CountVectorizer
-
-textos = ["eu amo isso", "eu odeio isso"]
-labels = [1, 0]
-
-vectorizer = CountVectorizer()
-X = vectorizer.fit_transform(textos)
-
-X_train, X_test, y_train, y_test = train_test_split(X, labels)
-
-modelo = MultinomialNB()
-modelo.fit(X_train, y_train)
-
-print(modelo.predict(X_test))
-```
-
----
-
-## 📈 Métricas de avaliação
-
-* Acurácia
-* Precisão
-* Recall
-* F1-score
-
----
-
-## 📌 Resumo
-
-O PLN permite:
-
-* Transformar linguagem em dados
-* Analisar estrutura e significado
-* Criar sistemas inteligentes
-
----
-
-## 🚀 Próximos passos
-
-* Aprender embeddings (Word2Vec, BERT)
-* Trabalhar com datasets reais
-* Criar chatbots
-* Implementar APIs de NLP
-
----
-
-## 📎 Observações finais
-
-* PLN depende muito de contexto
-* Dados de qualidade são essenciais
-* Pré-processamento é crítico
+👉 O significado depende do contexto
 
 ---
