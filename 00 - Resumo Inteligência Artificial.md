@@ -1,4 +1,4 @@
-# 🤖 Guia Completo — Inteligência Artificial (12 Tópicos)
+# 🤖 Guia Completo — Inteligência Artificial
 
 ---
 # 📘 1. Processamento de Linguagem Natural (PLN) e Aplicações
